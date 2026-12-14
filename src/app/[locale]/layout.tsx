@@ -2,6 +2,8 @@ import "@/once-ui/styles/index.scss";
 import "@/once-ui/tokens/index.scss";
 
 import classNames from 'classnames';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { Footer, Header, RouteGuard } from "@/components";
 import { baseURL, effects, style } from '@/app/resources'
@@ -142,6 +144,8 @@ export default async function RootLayout({
 						</Flex>
 					</Flex>
 					<Footer/>
+					<Analytics/>
+					<SpeedInsights/>
 				</Flex>
 			</Flex>
 		</NextIntlClientProvider>
