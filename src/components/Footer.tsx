@@ -1,11 +1,11 @@
 import { renderContent } from "@/app/resources";
+import { currentYear } from "@/app/utils/currentYear";
+import { CurrentYear } from "@/components/CurrentYear";
 import { Flex, IconButton, SmartLink, Text } from "@/once-ui/components"
 import { useTranslations } from "next-intl";
 import styles from './Footer.module.scss'
 
 export const Footer = () => {
-    const currentYear = new Date().getFullYear();
-
     const t = useTranslations();
     const { person, social } = renderContent(t);
 
@@ -24,7 +24,7 @@ export const Footer = () => {
                     onBackground="neutral-strong">
                     <Text
                         onBackground="neutral-weak">
-                        © {currentYear} /
+                        © <CurrentYear rendered={currentYear()} /> /
                     </Text>
                     <Text paddingX="4">
                         {person.name}
